@@ -1,0 +1,190 @@
+2026-06-15T18:51:33.704-03:00  INFO 6119 --- [main] br.edu.ifpb.jogos.JogosApplication       : Starting JogosApplication using Java 21.0.10 with PID 6119 (/home/aicha/Téléchargements/jogos/target/classes started by aicha in /home/aicha/Téléchargements/jogos)
+2026-06-15T18:51:33.709-03:00  INFO 6119 --- [main] br.edu.ifpb.jogos.JogosApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-15T18:51:33.877-03:00  INFO 6119 --- [main] .s.b.d.c.l.DockerComposeLifecycleManager : Using Docker Compose file /home/aicha/Téléchargements/jogos/compose.yaml
+2026-06-15T18:51:39.461-03:00  INFO 6119 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Network jogos_default Creating 
+2026-06-15T18:51:39.849-03:00  INFO 6119 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Network jogos_default Created 
+2026-06-15T18:51:39.851-03:00  INFO 6119 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Volume vol_dados_games Creating 
+2026-06-15T18:51:39.952-03:00  INFO 6119 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Volume vol_dados_games Created 
+2026-06-15T18:51:39.955-03:00  INFO 6119 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Creating 
+2026-06-15T18:51:39.988-03:00  INFO 6119 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Error response from daemon: Conflict. The container name "/db" is already in use by container "72b09114981f90239f0f30fd7988c7f33d38ca66933a23a4b06c448236603303". You have to remove (or rename) that container to be able to reuse that name. 
+2026-06-15T18:51:39.990-03:00  INFO 6119 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   : Error response from daemon: Conflict. The container name "/db" is already in use by container "72b09114981f90239f0f30fd7988c7f33d38ca66933a23a4b06c448236603303". You have to remove (or rename) that container to be able to reuse that name.
+2026-06-15T18:51:40.206-03:00 ERROR 6119 --- [main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.boot.docker.compose.core.ProcessExitException: 'docker compose --file /home/aicha/Téléchargements/jogos/compose.yaml --ansi never up --no-color --detach --wait' failed with exit code 1.
+
+Stdout:
+
+
+Stderr:
+ Network jogos_default Creating 
+ Network jogos_default Created 
+ Volume vol_dados_games Creating 
+ Volume vol_dados_games Created 
+ Container db Creating 
+ Container db Error response from daemon: Conflict. The container name "/db" is already in use by container "72b09114981f90239f0f30fd7988c7f33d38ca66933a23a4b06c448236603303". You have to remove (or rename) that container to be able to reuse that name. 
+Error response from daemon: Conflict. The container name "/db" is already in use by container "72b09114981f90239f0f30fd7988c7f33d38ca66933a23a4b06c448236603303". You have to remove (or rename) that container to be able to reuse that name.
+
+	at org.springframework.boot.docker.compose.core.ProcessRunner.run(ProcessRunner.java:97) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.core.DockerCli.run(DockerCli.java:81) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.core.DefaultDockerCompose.up(DefaultDockerCompose.java:56) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.StartCommand.applyTo(StartCommand.java:51) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeLifecycleManager.start(DockerComposeLifecycleManager.java:131) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeListener.onApplicationEvent(DockerComposeListener.java:53) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeListener.onApplicationEvent(DockerComposeListener.java:35) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.doInvokeListener(SimpleApplicationEventMulticaster.java:185) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.invokeListener(SimpleApplicationEventMulticaster.java:178) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:156) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:138) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.boot.context.event.EventPublishingRunListener.multicastInitialEvent(EventPublishingRunListener.java:136) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.context.event.EventPublishingRunListener.contextLoaded(EventPublishingRunListener.java:98) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.lambda$contextLoaded$4(SpringApplicationRunListeners.java:72) ~[spring-boot-3.5.14.jar:3.5.14]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:118) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:112) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.contextLoaded(SpringApplicationRunListeners.java:72) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.prepareContext(SpringApplication.java:416) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:317) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.14.jar:3.5.14]
+	at br.edu.ifpb.jogos.JogosApplication.main(JogosApplication.java:10) ~[classes/:na]
+
+2026-06-15T18:54:41.356-03:00  INFO 6713 --- [main] br.edu.ifpb.jogos.JogosApplication       : Starting JogosApplication using Java 21.0.10 with PID 6713 (/home/aicha/Téléchargements/jogos/target/classes started by aicha in /home/aicha/Téléchargements/jogos)
+2026-06-15T18:54:41.359-03:00  INFO 6713 --- [main] br.edu.ifpb.jogos.JogosApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-15T18:54:41.464-03:00  INFO 6713 --- [main] .s.b.d.c.l.DockerComposeLifecycleManager : Using Docker Compose file /home/aicha/Téléchargements/jogos/compose.yaml
+2026-06-15T18:54:42.044-03:00  INFO 6713 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Network jogos_default Creating 
+2026-06-15T18:54:42.388-03:00  INFO 6713 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Network jogos_default Created 
+2026-06-15T18:54:42.396-03:00  INFO 6713 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Creating 
+2026-06-15T18:54:42.408-03:00  INFO 6713 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Error response from daemon: Conflict. The container name "/db" is already in use by container "72b09114981f90239f0f30fd7988c7f33d38ca66933a23a4b06c448236603303". You have to remove (or rename) that container to be able to reuse that name. 
+2026-06-15T18:54:42.410-03:00  INFO 6713 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   : Error response from daemon: Conflict. The container name "/db" is already in use by container "72b09114981f90239f0f30fd7988c7f33d38ca66933a23a4b06c448236603303". You have to remove (or rename) that container to be able to reuse that name.
+2026-06-15T18:54:42.476-03:00 ERROR 6713 --- [main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.boot.docker.compose.core.ProcessExitException: 'docker compose --file /home/aicha/Téléchargements/jogos/compose.yaml --ansi never up --no-color --detach --wait' failed with exit code 1.
+
+Stdout:
+
+
+Stderr:
+ Network jogos_default Creating 
+ Network jogos_default Created 
+ Container db Creating 
+ Container db Error response from daemon: Conflict. The container name "/db" is already in use by container "72b09114981f90239f0f30fd7988c7f33d38ca66933a23a4b06c448236603303". You have to remove (or rename) that container to be able to reuse that name. 
+Error response from daemon: Conflict. The container name "/db" is already in use by container "72b09114981f90239f0f30fd7988c7f33d38ca66933a23a4b06c448236603303". You have to remove (or rename) that container to be able to reuse that name.
+
+	at org.springframework.boot.docker.compose.core.ProcessRunner.run(ProcessRunner.java:97) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.core.DockerCli.run(DockerCli.java:81) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.core.DefaultDockerCompose.up(DefaultDockerCompose.java:56) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.StartCommand.applyTo(StartCommand.java:51) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeLifecycleManager.start(DockerComposeLifecycleManager.java:131) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeListener.onApplicationEvent(DockerComposeListener.java:53) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeListener.onApplicationEvent(DockerComposeListener.java:35) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.doInvokeListener(SimpleApplicationEventMulticaster.java:185) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.invokeListener(SimpleApplicationEventMulticaster.java:178) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:156) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:138) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.boot.context.event.EventPublishingRunListener.multicastInitialEvent(EventPublishingRunListener.java:136) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.context.event.EventPublishingRunListener.contextLoaded(EventPublishingRunListener.java:98) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.lambda$contextLoaded$4(SpringApplicationRunListeners.java:72) ~[spring-boot-3.5.14.jar:3.5.14]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:118) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:112) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.contextLoaded(SpringApplicationRunListeners.java:72) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.prepareContext(SpringApplication.java:416) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:317) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.14.jar:3.5.14]
+	at br.edu.ifpb.jogos.JogosApplication.main(JogosApplication.java:10) ~[classes/:na]
+
+2026-06-15T18:58:02.840-03:00  INFO 7543 --- [main] br.edu.ifpb.jogos.JogosApplication       : Starting JogosApplication using Java 21.0.10 with PID 7543 (/home/aicha/Téléchargements/jogos/target/classes started by aicha in /home/aicha/Téléchargements/jogos)
+2026-06-15T18:58:02.845-03:00  INFO 7543 --- [main] br.edu.ifpb.jogos.JogosApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-15T18:58:02.952-03:00  INFO 7543 --- [main] .s.b.d.c.l.DockerComposeLifecycleManager : Using Docker Compose file /home/aicha/Téléchargements/jogos/compose.yaml
+2026-06-15T18:58:03.567-03:00  INFO 7543 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Creating 
+2026-06-15T18:58:05.051-03:00  INFO 7543 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Created 
+2026-06-15T18:58:05.055-03:00  INFO 7543 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Starting 
+2026-06-15T18:58:06.330-03:00  INFO 7543 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Started 
+2026-06-15T18:58:06.362-03:00  INFO 7543 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Waiting 
+2026-06-15T18:58:06.831-03:00  INFO 7543 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Healthy 
+2026-06-15T19:00:07.263-03:00 ERROR 7543 --- [main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.boot.docker.compose.lifecycle.ReadinessTimeoutException: Readiness timeout of PT2M reached while waiting for services [db]
+	at org.springframework.boot.docker.compose.lifecycle.ServiceReadinessChecks.waitUntilReady(ServiceReadinessChecks.java:83) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeLifecycleManager.start(DockerComposeLifecycleManager.java:145) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeListener.onApplicationEvent(DockerComposeListener.java:53) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeListener.onApplicationEvent(DockerComposeListener.java:35) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.doInvokeListener(SimpleApplicationEventMulticaster.java:185) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.invokeListener(SimpleApplicationEventMulticaster.java:178) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:156) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:138) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.boot.context.event.EventPublishingRunListener.multicastInitialEvent(EventPublishingRunListener.java:136) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.context.event.EventPublishingRunListener.contextLoaded(EventPublishingRunListener.java:98) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.lambda$contextLoaded$4(SpringApplicationRunListeners.java:72) ~[spring-boot-3.5.14.jar:3.5.14]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:118) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:112) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.contextLoaded(SpringApplicationRunListeners.java:72) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.prepareContext(SpringApplication.java:416) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:317) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.14.jar:3.5.14]
+	at br.edu.ifpb.jogos.JogosApplication.main(JogosApplication.java:10) ~[classes/:na]
+	Suppressed: org.springframework.boot.docker.compose.lifecycle.ServiceNotReadyException: IOException while connecting to port 3306
+		at org.springframework.boot.docker.compose.lifecycle.TcpConnectServiceReadinessCheck.check(TcpConnectServiceReadinessCheck.java:61) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+		at org.springframework.boot.docker.compose.lifecycle.TcpConnectServiceReadinessCheck.check(TcpConnectServiceReadinessCheck.java:48) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+		at org.springframework.boot.docker.compose.lifecycle.ServiceReadinessChecks.check(ServiceReadinessChecks.java:97) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+		at org.springframework.boot.docker.compose.lifecycle.ServiceReadinessChecks.waitUntilReady(ServiceReadinessChecks.java:77) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+		... 19 common frames omitted
+	Caused by: java.net.ConnectException: Connexion refusée
+		at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+		at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+		at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+		at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+		at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+		at java.base/java.net.Socket.connect(Socket.java:751)
+		at org.springframework.boot.docker.compose.lifecycle.TcpConnectServiceReadinessCheck.check(TcpConnectServiceReadinessCheck.java:57)
+		... 22 common frames omitted
+
+2026-06-15T19:09:21.134-03:00  INFO 11707 --- [main] br.edu.ifpb.jogos.JogosApplication       : Starting JogosApplication using Java 25-loom with PID 11707 (/home/aicha/Téléchargements/jogos/target/classes started by aicha in /home/aicha/Téléchargements/jogos)
+2026-06-15T19:09:21.195-03:00  INFO 11707 --- [main] br.edu.ifpb.jogos.JogosApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-15T19:09:23.010-03:00  INFO 11707 --- [main] .s.b.d.c.l.DockerComposeLifecycleManager : Using Docker Compose file /home/aicha/Téléchargements/jogos/compose.yaml
+2026-06-15T19:09:40.410-03:00  INFO 11707 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Starting 
+2026-06-15T19:09:50.080-03:00  INFO 11707 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Started 
+2026-06-15T19:09:50.082-03:00  INFO 11707 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Waiting 
+2026-06-15T19:09:50.593-03:00  INFO 11707 --- [OutputReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container db Healthy 
+2026-06-15T19:11:54.172-03:00 ERROR 11707 --- [main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.boot.docker.compose.lifecycle.ReadinessTimeoutException: Readiness timeout of PT2M reached while waiting for services [db]
+	at org.springframework.boot.docker.compose.lifecycle.ServiceReadinessChecks.waitUntilReady(ServiceReadinessChecks.java:83) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeLifecycleManager.start(DockerComposeLifecycleManager.java:145) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeListener.onApplicationEvent(DockerComposeListener.java:53) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.boot.docker.compose.lifecycle.DockerComposeListener.onApplicationEvent(DockerComposeListener.java:35) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.doInvokeListener(SimpleApplicationEventMulticaster.java:185) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.invokeListener(SimpleApplicationEventMulticaster.java:178) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:156) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:138) ~[spring-context-6.2.18.jar:6.2.18]
+	at org.springframework.boot.context.event.EventPublishingRunListener.multicastInitialEvent(EventPublishingRunListener.java:136) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.context.event.EventPublishingRunListener.contextLoaded(EventPublishingRunListener.java:98) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.lambda$contextLoaded$4(SpringApplicationRunListeners.java:72) ~[spring-boot-3.5.14.jar:3.5.14]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:118) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:112) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplicationRunListeners.contextLoaded(SpringApplicationRunListeners.java:72) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.prepareContext(SpringApplication.java:416) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:317) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.14.jar:3.5.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.14.jar:3.5.14]
+	at br.edu.ifpb.jogos.JogosApplication.main(JogosApplication.java:10) ~[classes/:na]
+	Suppressed: org.springframework.boot.docker.compose.lifecycle.ServiceNotReadyException: IOException while connecting to port 3306
+		at org.springframework.boot.docker.compose.lifecycle.TcpConnectServiceReadinessCheck.check(TcpConnectServiceReadinessCheck.java:61) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+		at org.springframework.boot.docker.compose.lifecycle.TcpConnectServiceReadinessCheck.check(TcpConnectServiceReadinessCheck.java:48) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+		at org.springframework.boot.docker.compose.lifecycle.ServiceReadinessChecks.check(ServiceReadinessChecks.java:97) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+		at org.springframework.boot.docker.compose.lifecycle.ServiceReadinessChecks.waitUntilReady(ServiceReadinessChecks.java:77) ~[spring-boot-docker-compose-3.5.14.jar:3.5.14]
+		... 19 common frames omitted
+	Caused by: java.net.ConnectException: Connexion refusée
+		at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+		at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:628)
+		at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:533)
+		at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:583)
+		at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:282)
+		at java.base/java.net.Socket.connect(Socket.java:665)
+		at org.springframework.boot.docker.compose.lifecycle.TcpConnectServiceReadinessCheck.check(TcpConnectServiceReadinessCheck.java:57)
+		... 22 common frames omitted
+

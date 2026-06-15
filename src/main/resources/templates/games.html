@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Jogos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="container mt-4">
+    <h2 class="mb-4"><i class="bi bi-controller me-3"></i>Catálogo de Jogos</h2>
+
+    <div sec:authorize="!isAuthenticated()" class="mb-3">
+        <a th:href="@{/login}" class="btn btn-primary">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+        </a>
+    </div>
+
+    <div sec:authorize="isAuthenticated()" class="card p-3 mb-4 bg-light">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <p class="mb-1">Bem-vindo(a), <strong sec:authentication="name"></strong>!</p>
+                <p class="mb-0 text-muted">Suas permissões:
+                    <span th:each="role, iterStat : ${#authentication.authorities}">
+                        <span class="badge bg-secondary" th:text="${role.authority}"></span>
+                    </span>
+                </p>
+            </div>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-box-arrow-right me-2"></i>Sair (Logout)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <a sec:authorize="hasAuthority('ADMIN')"
+       th:href="@{/games/new}" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-circle me-2"></i>Adicionar Novo Jogo
+    </a>
+
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nome do Jogo</th>
+            <th>Duração (Horas)</th>
+            <th>Preço (R$)</th>
+            <th>Lançamento</th>
+            <th>Multiplayer?</th>
+            <th sec:authorize="hasAuthority('ADMIN')">Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="game : ${games}">
+            <td th:text="${game.id}"></td>
+            <td th:text="${game.name}"></td>
+            <td th:text="${game.durationHours} + 'h'"></td>
+            <td th:text="'R$ ' + ${game.price}"></td>
+            <td th:text="${#temporals.format(game.releaseDate, 'yyy/MM/dd')}"></td>
+            <td>
+                <span th:if="${game.multiplayer}" class="badge bg-success">Sim</span>
+                <span th:if="${!game.multiplayer}" class="badge bg-warning text-dark">Não</span>
+            </td>
+            <td sec:authorize="hasAuthority('ADMIN')">
+                <a th:href="@{/games/edit/{id}(id=${game.id})}" class="btn btn-warning btn-smme-1">
+                    <i class="bi bi-pencil-square"></i> Editar
+                </a>
+                <a th:href="@{/games/delete/{id}(id=${game.id})}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Tem certeza de que deseja excluir este jogo?');">
+                    <i class="bi bi-trash"></i> Excluir
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/" class="btn btn-dark"><i class="bi bi-house-door me-2"></i>Início</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: 'mysql:8.1'
+    container_name: db
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - vol_dados_games:/var/lib/mysql
+    environment:
+      - 'MYSQL_DATABASE=mydatabase'
+      - 'MYSQL_PASSWORD=secret'
+      - 'MYSQL_ROOT_PASSWORD=verysecret'
+      - 'MYSQL_USER=myuser'
+    ports:
+      - '3306:3306'
+volumes:
+  vol_dados_games:
+    name: "vol_dados_games"
