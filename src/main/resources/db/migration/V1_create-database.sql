@@ -19,6 +19,3 @@ ALTER TABLE tbl_role
 ALTER TABLE tbl_user
     ADD CONSTRAINT FK_TO_ROLE_ID
         FOREIGN KEY (user_fk_role) REFERENCES tbl_role (role_id);
-
-
-
